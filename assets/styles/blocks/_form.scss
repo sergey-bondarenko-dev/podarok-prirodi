@@ -1,0 +1,96 @@
+@use "../helpers" as *;
+
+.form {
+    font-weight: 300;
+    display: flex;
+    flex-direction: column;
+    row-gap: 1.5rem;
+
+    &__title {
+        color: var(--color-accent);
+        font-weight: 600;
+    }
+
+    &__body {
+        form {
+            display: flex;
+            flex-direction: column;
+            row-gap: 1rem;
+        }
+
+        p {
+            position: relative;
+        }
+
+        .wpcf7-spinner {
+            @include abs-center;
+            margin: 0;
+        }
+
+        .wpcf7-response-output {
+            margin: 0 !important;
+            border: none !important;
+            text-align: center !important;
+            color: var(--color-primary) !important;
+            border-radius: var(--radius-md) !important;
+            background-color: var(--color-accent-alt) !important;
+        }
+
+        .wpcf7-not-valid {
+            border-color: red;
+        }
+
+        .wpcf7-not-valid-tip {
+            display: none !important;
+        }
+    }
+
+    &__info {
+        font-style: italic;
+        font-size: 16px;
+    }
+
+    &__control {
+        label {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input,
+        textarea {
+            font-size: var(--font-size-s);
+            color: var(--color-primary);
+            background-color: transparent;
+            padding-block: 1rem;
+            outline: none;
+            border: none;
+            border-bottom: 1px solid var(--color-gray);
+            width: 100%;
+
+            &::placeholder {
+                color: var(--color-gray);
+            }
+        }
+
+        textarea {
+            resize: vertical;
+        }
+    }
+
+    &__button {
+        @include flex-center(true);
+
+        background-color: var(--color-accent);
+        border-radius: var(--radius-md);
+        padding: 1rem;
+        color: var(--color-primary);
+        font-weight: 700;
+        font-size: var(--font-size-s);
+        border: none;
+        width: 100%;
+
+        @include hover {
+            background-color: var(--color-accent-alt-2);
+        }
+    }
+}
